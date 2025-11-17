@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus 1A: Complete Course</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        
+        .logo h2 {
+            color: #667eea;
+            font-size: 1.5em;
+        }
+        
+        .nav-unit {
+            margin: 15px 0;
+        }
+        
+        .nav-unit-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .nav-unit-title:hover {
+            transform: translateX(5px);
+        }
+        
+        .nav-topics {
+            display: none;
+            padding-left: 10px;
+            margin-top: 10px;
+        }
+        
+        .nav-topics.active {
+            display: block;
+        }
+        
+        .nav-topic {
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-left: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .nav-topic:hover {
+            background: #f8f9fa;
+            border-left-color: #764ba2;
+            transform: translateX(5px);
+        }
+        
+        .nav-topic.active {
+            background: #e9ecef;
+            border-left-color: #764ba2;
+            font-weight: 600;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 600px;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin: 30px 0 15px 0;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin: 25px 0 10px 0;
+        }
+        
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .formula-box {
+            background: #e7f3ff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        .practice-section {
+            background: #f0f8ff;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .practice-problem {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .answer-box {
+            display: none;
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .welcome-section img {
+            max-width: 400px;
+            margin: 30px 0;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>📐 Calculus 1A</h2>
+                <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Differentiation</p>
+            </div>
+            
+            <div class="nav-unit">
+                <div class="nav-unit-title" onclick="toggleNav(this)">Unit 1: The Derivative ▼</div>
+                <div class="nav-topics">
+                    <div class="nav-topic" onclick="showContent('intro')">Introduction to Derivatives</div>
+                    <div class="nav-topic" onclick="showContent('geometric')">Geometric Interpretation</div>
+                    <div class="nav-topic" onclick="showContent('function')">Derivative as a Function</div>
+                    <div class="nav-topic" onclick="showContent('calculating')">Calculating Derivatives</div>
+                    <div class="nav-topic" onclick="showContent('leibniz')">Leibniz Notation</div>
+                    <div class="nav-topic" onclick="showContent('higher')">Higher Order Derivatives</div>
+                    <div class="nav-topic" onclick="showContent('trig')">Trigonometric Derivatives</div>
+                </div>
+            </div>
+            
+            <div class="nav-unit">
+                <div class="nav-unit-title" onclick="toggleNav(this)">Unit 2: Rules ▼</div>
+                <div class="nav-topics">
+                    <div class="nav-topic" onclick="showContent('linear')">Linear Approximation</div>
+                    <div class="nav-topic" onclick="showContent('product')">Product Rule</div>
+                    <div class="nav-topic" onclick="showContent('quotient')">Quotient Rule</div>
+                    <div class="nav-topic" onclick="showContent('chain')">Chain Rule</div>
+                    <div class="nav-topic" onclick="showContent('implicit')">Implicit Differentiation</div>
+                    <div class="nav-topic" onclick="showContent('inverse')">Inverse Functions</div>
+                    <div class="nav-topic" onclick="showContent('exponential')">Exponential Functions</div>
+                    <div class="nav-topic" onclick="showContent('logarithm')">Logarithms</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Welcome Section -->
+            <div id="welcome" class="content-section active">
+                <div class="welcome-section">
+                    <h1>Welcome to Calculus 1A: Differentiation</h1>
+                    <p style="font-size: 1.2em; color: #666; margin: 20px 0;">Master the fundamentals of derivatives through comprehensive lessons, examples, and practice problems</p>
+                    
+                    <div class="concept-box" style="text-align: left; margin: 40px 0;">
+                        <h2>📚 What You'll Learn</h2>
+                        <ul>
+                            <li><strong>The Derivative:</strong> Understanding rates of change and instantaneous velocity</li>
+                            <li><strong>Differentiation Techniques:</strong> Power rule, product rule, quotient rule, and chain rule</li>
+                            <li><strong>Special Functions:</strong> Trigonometric, exponential, and logarithmic derivatives</li>
+                            <li><strong>Applications:</strong> Linear approximation, implicit differentiation, and inverse functions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box" style="text-align: left;">
+                        <h3>🎯 Course Features</h3>
+                        <ul>
+                            <li>Step-by-step explanations for every concept</li>
+                            <li>Worked examples with detailed solutions</li>
+                            <li>Practice problems with instant feedback</li>
+                            <li>Formula references and quick guides</li>
+                            <li>No external resources needed - everything is here!</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="font-size: 1.1em; margin-top: 40px;"><strong>Ready to begin?</strong> Choose any topic from the menu on the left to start learning!</p>
+                </div>
+            </div>
+            
+            <!-- Introduction to Derivatives -->
+            <div id="intro" class="content-section">
+                <h1>What is the Derivative?</h1>
+                
+                <div class="concept-box">
+                    <h3>Core Concept</h3>
+                    <p>The derivative measures how a function changes as its input changes. It represents the <strong>instantaneous rate of change</strong> or the <strong>slope of the tangent line</strong> at any point on a curve.</p>
+                </div>
+                
+                <h2>Understanding Through Motion</h2>
+                <p>Imagine a car traveling along a road. Its position at time \(t\) is given by \(s(t)\). The derivative \(s'(t)\) tells us the car's velocity at that exact moment.</p>
+                
+                <div class="formula-box">
+                    <p><strong>Definition of the Derivative:</strong></p>
+                    <p>\[f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\]</p>
+                </div>
+                
+                <p>This formula says: the derivative is the limit of the average rate of change as the interval becomes infinitely small.</p>
+                
+                <div class="example-box">
+                    <h3>Example 1: Finding a Derivative from the Definition</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = x^2\) using the limit definition.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = \lim_{h \to 0} \frac{(x+h)^2 - x^2}{h}\]</p>
+                    <p>\[= \lim_{h \to 0} \frac{x^2 + 2xh + h^2 - x^2}{h}\]</p>
+                    <p>\[= \lim_{h \to 0} \frac{2xh + h^2}{h}\]</p>
+                    <p>\[= \lim_{h \to 0} (2x + h) = 2x\]</p>
+                    <p><strong>Answer:</strong> \(f'(x) = 2x\)</p>
+                </div>
+                
+                <h2>Key Terminology</h2>
+                <ul>
+                    <li><strong>Derivative:</strong> The instantaneous rate of change of a function</li>
+                    <li><strong>Differentiable:</strong> A function is differentiable at a point if its derivative exists there</li>
+                    <li><strong>Tangent line:</strong> A line that touches a curve at exactly one point with the same slope as the curve</li>
+                </ul>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Using the limit definition, find the derivative of \(f(x) = 3x\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer1')">Show Answer</button>
+                        <div id="answer1" class="answer-box">
+                            <p>\[f'(x) = \lim_{h \to 0} \frac{3(x+h) - 3x}{h} = \lim_{h \to 0} \frac{3h}{h} = 3\]</p>
+                            <p><strong>Answer:</strong> \(f'(x) = 3\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(f(x) = x^2 + 5\) using the limit definition.</p>
+                        <button class="btn" onclick="toggleAnswer('answer2')">Show Answer</button>
+                        <div id="answer2" class="answer-box">
+                            <p>\[f'(x) = \lim_{h \to 0} \frac{[(x+h)^2 + 5] - [x^2 + 5]}{h}\]</p>
+                            <p>\[= \lim_{h \to 0} \frac{2xh + h^2}{h} = 2x\]</p>
+                            <p><strong>Answer:</strong> \(f'(x) = 2x\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Geometric Interpretation -->
+            <div id="geometric" class="content-section">
+                <h1>Geometric Interpretation of the Derivative</h1>
+                
+                <div class="concept-box">
+                    <h3>Visual Understanding</h3>
+                    <p>The derivative \(f'(a)\) represents the <strong>slope of the tangent line</strong> to the curve \(y = f(x)\) at the point \((a, f(a))\).</p>
+                </div>
+                
+                <h2>Tangent Line vs Secant Line</h2>
+                <p>A <strong>secant line</strong> connects two points on a curve. As these points get closer together, the secant line approaches the <strong>tangent line</strong>.</p>
+                
+                <div class="formula-box">
+                    <p><strong>Equation of the Tangent Line at \(x = a\):</strong></p>
+                    <p>\[y - f(a) = f'(a)(x - a)\]</p>
+                    <p>or equivalently:</p>
+                    <p>\[y = f(a) + f'(a)(x - a)\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example: Finding the Tangent Line</h3>
+                    <p><strong>Problem:</strong> Find the equation of the tangent line to \(f(x) = x^2\) at \(x = 3\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Step 1: Find \(f(3) = 3^2 = 9\)</p>
+                    <p>Step 2: Find \(f'(x) = 2x\), so \(f'(3) = 6\)</p>
+                    <p>Step 3: Use the tangent line formula:</p>
+                    <p>\[y - 9 = 6(x - 3)\]</p>
+                    <p>\[y = 6x - 9\]</p>
+                    <p><strong>Answer:</strong> The tangent line is \(y = 6x - 9\)</p>
+                </div>
+                
+                <h2>Interpretation of the Slope</h2>
+                <ul>
+                    <li><strong>\(f'(a) > 0\):</strong> Function is increasing at \(x = a\)</li>
+                    <li><strong>\(f'(a) < 0\):</strong> Function is decreasing at \(x = a\)</li>
+                    <li><strong>\(f'(a) = 0\):</strong> Function has a horizontal tangent (possible max/min)</li>
+                </ul>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find the equation of the tangent line to \(f(x) = x^3\) at \(x = 2\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer3')">Show Answer</button>
+                        <div id="answer3" class="answer-box">
+                            <p>\(f(2) = 8\), \(f'(x) = 3x^2\), so \(f'(2) = 12\)</p>
+                            <p>\[y - 8 = 12(x - 2)\]</p>
+                            <p><strong>Answer:</strong> \(y = 12x - 16\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> For \(f(x) = -x^2 + 4x\), at what point does the tangent line have slope 0?</p>
+                        <button class="btn" onclick="toggleAnswer('answer4')">Show Answer</button>
+                        <div id="answer4" class="answer-box">
+                            <p>\(f'(x) = -2x + 4\)</p>
+                            <p>Set \(f'(x) = 0\): \(-2x + 4 = 0\), so \(x = 2\)</p>
+                            <p><strong>Answer:</strong> At \(x = 2\) (the point is \((2, 4)\))</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Rule -->
+            <div id="product" class="content-section">
+                <h1>The Product Rule</h1>
+                
+                <div class="concept-box">
+                    <h3>When to Use</h3>
+                    <p>Use the product rule when you need to differentiate the product of two functions.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Product Rule:</strong></p>
+                    <p>\[\frac{d}{dx}[f(x) \cdot g(x)] = f'(x) \cdot g(x) + f(x) \cdot g'(x)\]</p>
+                    <p>In words: "derivative of first times second plus first times derivative of second"</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Product Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = x^2 \cdot \sin(x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Let \(f(x) = x^2\) and \(g(x) = \sin(x)\)</p>
+                    <p>\(f'(x) = 2x\) and \(g'(x) = \cos(x)\)</p>
+                    <p>Using the product rule:</p>
+                    <p>\[y' = 2x \cdot \sin(x) + x^2 \cdot \cos(x)\]</p>
+                    <p><strong>Answer:</strong> \(y' = 2x\sin(x) + x^2\cos(x)\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Product of Three Functions</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = x \cdot e^x \cdot \cos(x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Apply product rule to first two, then apply it again:</p>
+                    <p>\[y' = [x \cdot e^x]' \cdot \cos(x) + x \cdot e^x \cdot [-\sin(x)]\]</p>
+                    <p>\[= [e^x + xe^x]\cos(x) - xe^x\sin(x)\]</p>
+                    <p><strong>Answer:</strong> \(y' = e^x(1+x)\cos(x) - xe^x\sin(x)\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[x^3 \cdot e^x]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer5')">Show Answer</button>
+                        <div id="answer5" class="answer-box">
+                            <p>\[y' = 3x^2 \cdot e^x + x^3 \cdot e^x = x^2e^x(3 + x)\]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = (2x + 1)(x^2 - 3)\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer6')">Show Answer</button>
+                        <div id="answer6" class="answer-box">
+                            <p>\[y' = 2(x^2 - 3) + (2x + 1)(2x) = 2x^2 - 6 + 4x^2 + 2x\]</p>
+                            <p><strong>Answer:</strong> \(y' = 6x^2 + 2x - 6\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chain Rule -->
+            <div id="chain" class="content-section">
+                <h1>The Chain Rule</h1>
+                
+                <div class="concept-box">
+                    <h3>The Most Important Rule!</h3>
+                    <p>The chain rule is used to differentiate <strong>composite functions</strong> - functions inside other functions.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Chain Rule:</strong></p>
+                    <p>\[\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)\]</p>
+                    <p>In words: "derivative of outer function (keeping inner unchanged) times derivative of inner function"</p>
+                </div>
+                
+                <h2>Step-by-Step Process</h2>
+                <ol>
+                    <li>Identify the "outer" function and the "inner" function</li>
+                    <li>Differentiate the outer function, leaving the inner function alone</li>
+                    <li>Multiply by the derivative of the inner function</li>
+                </ol>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Chain Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = (x^2 + 3)^5\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Outer function: \(f(u) = u^5\) where \(u = x^2 + 3\)</p>
+                    <p>Inner function: \(g(x) = x^2 + 3\)</p>
+                    <p>\[y' = 5(x^2 + 3)^4 \cdot 2x\]</p>
+                    <p><strong>Answer:</strong> \(y' = 10x(x^2 + 3)^4\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Chain Rule with Trig</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \sin(x^3)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Outer: \(\sin(u)\), Inner: \(u = x^3\)</p>
+                    <p>\[y' = \cos(x^3) \cdot 3x^2\]</p>
+                    <p><strong>Answer:</strong> \(y' = 3x^2\cos(x^3)\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: Multiple Chain Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = e^{\sin(x^2)}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Work from outside to inside:</p>
+                    <p>\[y' = e^{\sin(x^2)} \cdot \cos(x^2) \cdot 2x\]</p>
+                    <p><strong>Answer:</strong> \(y' = 2xe^{\sin(x^2)}\cos(x^2)\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[\cos(5x)]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer7')">Show Answer</button>
+                        <div id="answer7" class="answer-box">
+                            <p>\[y' = -\sin(5x) \cdot 5 = -5\sin(5x)\]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = \sqrt{x^2 + 1}\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer8')">Show Answer</button>
+                        <div id="answer8" class="answer-box">
+                            <p>\(y = (x^2 + 1)^{1/2}\)</p>
+                            <p>\[y' = \frac{1}{2}(x^2 + 1)^{-1/2} \cdot 2x = \frac{x}{\sqrt{x^2 + 1}}\]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add more lesson sections for other topics -->
+            <div id="calculating" class="content-section">
+                <h1>Calculating Derivatives - Power Rule</h1>
+                
+                <div class="formula-box">
+                    <p><strong>Power Rule:</strong></p>
+                    <p>\[\frac{d}{dx}[x^n] = nx^{n-1}\]</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Basic Derivative Rules</h3>
+                    <ul>
+                        <li>\(\frac{d}{dx}[c] = 0\) (constant)</li>
+                        <li>\(\frac{d}{dx}[x] = 1\)</li>
+                        <li>\(\frac{d}{dx}[cf(x)] = c \cdot f'(x)\) (constant multiple)</li>
+                        <li>\(\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x)\) (sum rule)</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example: Using Multiple Rules</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{d}{dx}[3x^4 - 5x^2 + 7x - 2]\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 3(4x^3) - 5(2x) + 7(1) - 0\]</p>
+                    <p><strong>Answer:</strong> \(f'(x) = 12x^3 - 10x + 7\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem:</strong> Find the derivative of \(f(x) = 2x^5 - 3x^3 + x - 8\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer9')">Show Answer</button>
+                        <div id="answer9" class="answer-box">
+                            <p><strong>Answer:</strong> \(f'(x) = 10x^4 - 9x^2 + 1\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leibniz Notation -->
+            <div id="leibniz" class="content-section">
+                <h1>Leibniz Notation</h1>
+                
+                <div class="concept-box">
+                    <h3>Different Ways to Write Derivatives</h3>
+                    <p>There are several notations for derivatives, each useful in different contexts.</p>
+                </div>
+                
+                <h2>Common Notations</h2>
+                <div class="formula-box">
+                    <p>For function \(y = f(x)\), all of these mean the same thing:</p>
+                    <p>\[f'(x) \quad \frac{dy}{dx} \quad \frac{df}{dx} \quad \frac{d}{dx}[f(x)] \quad y'\]</p>
+                </div>
+                
+                <h2>Leibniz Notation: \(\frac{dy}{dx}\)</h2>
+                <p>This notation is particularly useful because:</p>
+                <ul>
+                    <li>It reminds us that derivatives are limits of ratios</li>
+                    <li>It's helpful for chain rule and implicit differentiation</li>
+                    <li>It clearly shows which variable we're differentiating with respect to</li>
+                </ul>
+                
+                <div class="example-box">
+                    <h3>Example 1: Using Leibniz Notation</h3>
+                    <p><strong>Problem:</strong> If \(y = x^3 + 2x\), find \(\frac{dy}{dx}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[\frac{dy}{dx} = \frac{d}{dx}[x^3 + 2x] = 3x^2 + 2\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Evaluating at a Point</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\bigg|_{x=2}\) for \(y = x^2 + 5x\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[\frac{dy}{dx} = 2x + 5\]</p>
+                    <p>At \(x = 2\): \(\frac{dy}{dx}\bigg|_{x=2} = 2(2) + 5 = 9\)</p>
+                </div>
+                
+                <h2>Higher Order Derivatives in Leibniz Notation</h2>
+                <div class="formula-box">
+                    <p>\[\frac{d^2y}{dx^2} \text{ (second derivative)}\]</p>
+                    <p>\[\frac{d^3y}{dx^3} \text{ (third derivative)}\]</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[x^4 - 3x^2 + 1]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer10')">Show Answer</button>
+                        <div id="answer10" class="answer-box">
+                            <p><strong>Answer:</strong> \(\frac{dy}{dx} = 4x^3 - 6x\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> If \(\frac{dy}{dx} = 6x^2 - 4x\), find \(\frac{d^2y}{dx^2}\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer11')">Show Answer</button>
+                        <div id="answer11" class="answer-box">
+                            <p>\[\frac{d^2y}{dx^2} = \frac{d}{dx}[6x^2 - 4x] = 12x - 4\]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Higher Order Derivatives -->
+            <div id="higher" class="content-section">
+                <h1>Second Derivatives and Higher</h1>
+                
+                <div class="concept-box">
+                    <h3>What Are Higher Derivatives?</h3>
+                    <p>We can take the derivative of a derivative! The second derivative tells us about the rate of change of the rate of change.</p>
+                </div>
+                
+                <h2>Notation for Higher Derivatives</h2>
+                <div class="formula-box">
+                    <p><strong>Second derivative:</strong> \(f''(x)\) or \(\frac{d^2f}{dx^2}\)</p>
+                    <p><strong>Third derivative:</strong> \(f'''(x)\) or \(\frac{d^3f}{dx^3}\)</p>
+                    <p><strong>nth derivative:</strong> \(f^{(n)}(x)\) or \(\frac{d^nf}{dx^n}\)</p>
+                </div>
+                
+                <h2>Physical Interpretation</h2>
+                <ul>
+                    <li><strong>Position:</strong> \(s(t)\)</li>
+                    <li><strong>Velocity:</strong> \(v(t) = s'(t)\) (first derivative)</li>
+                    <li><strong>Acceleration:</strong> \(a(t) = v'(t) = s''(t)\) (second derivative)</li>
+                </ul>
+                
+                <div class="example-box">
+                    <h3>Example 1: Finding Higher Derivatives</h3>
+                    <p><strong>Problem:</strong> Find the first three derivatives of \(f(x) = x^4 - 2x^3 + x\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 4x^3 - 6x^2 + 1\]</p>
+                    <p>\[f''(x) = 12x^2 - 12x\]</p>
+                    <p>\[f'''(x) = 24x - 12\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Motion Problem</h3>
+                    <p><strong>Problem:</strong> A particle's position is \(s(t) = t^3 - 6t^2 + 9t\). Find its velocity and acceleration at \(t = 2\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Velocity: \(v(t) = s'(t) = 3t^2 - 12t + 9\)</p>
+                    <p>At \(t = 2\): \(v(2) = 3(4) - 12(2) + 9 = -3\) m/s</p>
+                    <p>Acceleration: \(a(t) = s''(t) = 6t - 12\)</p>
+                    <p>At \(t = 2\): \(a(2) = 6(2) - 12 = 0\) m/s²</p>
+                </div>
+                
+                <h2>Concavity and the Second Derivative</h2>
+                <ul>
+                    <li><strong>\(f''(x) > 0\):</strong> Function is concave up (curves upward like ∪)</li>
+                    <li><strong>\(f''(x) < 0\):</strong> Function is concave down (curves downward like ∩)</li>
+                    <li><strong>\(f''(x) = 0\):</strong> Possible inflection point</li>
+                </ul>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(f''(x)\) for \(f(x) = x^5 - 3x^3 + 2x\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer12')">Show Answer</button>
+                        <div id="answer12" class="answer-box">
+                            <p>\(f'(x) = 5x^4 - 9x^2 + 2\)</p>
+                            <p><strong>Answer:</strong> \(f''(x) = 20x^3 - 18x\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> If \(s(t) = 2t^3 - 9t^2 + 12t\), find when the acceleration is zero.</p>
+                        <button class="btn" onclick="toggleAnswer('answer13')">Show Answer</button>
+                        <div id="answer13" class="answer-box">
+                            <p>\(a(t) = s''(t) = 12t - 18\)</p>
+                            <p>Set equal to zero: \(12t - 18 = 0\)</p>
+                            <p><strong>Answer:</strong> \(t = 1.5\) seconds</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trigonometric Derivatives -->
+            <div id="trig" class="content-section">
+                <h1>Trigonometric Functions: Sine and Cosine</h1>
+                
+                <div class="formula-box">
+                    <p><strong>Essential Trig Derivatives:</strong></p>
+                    <p>\[\frac{d}{dx}[\sin(x)] = \cos(x)\]</p>
+                    <p>\[\frac{d}{dx}[\cos(x)] = -\sin(x)\]</p>
+                    <p>\[\frac{d}{dx}[\tan(x)] = \sec^2(x)\]</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Why These Formulas?</h3>
+                    <p>These derivatives can be proven using the limit definition and trigonometric identities. The key limit is:</p>
+                    <p>\[\lim_{h \to 0} \frac{\sin(h)}{h} = 1\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Trig Derivatives</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = 3\sin(x) - 2\cos(x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 3\cos(x) - 2(-\sin(x))\]</p>
+                    <p><strong>Answer:</strong> \(f'(x) = 3\cos(x) + 2\sin(x)\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Trig with Chain Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \sin(3x^2)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Outer function: \(\sin(u)\), Inner: \(u = 3x^2\)</p>
+                    <p>\[y' = \cos(3x^2) \cdot 6x\]</p>
+                    <p><strong>Answer:</strong> \(y' = 6x\cos(3x^2)\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: Trig with Product Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = x^2\sin(x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 2x \cdot \sin(x) + x^2 \cdot \cos(x)\]</p>
+                    <p><strong>Answer:</strong> \(f'(x) = 2x\sin(x) + x^2\cos(x)\)</p>
+                </div>
+                
+                <h2>All Six Trig Derivatives</h2>
+                <div class="formula-box">
+                    <p>\[\frac{d}{dx}[\sin(x)] = \cos(x) \quad \frac{d}{dx}[\cos(x)] = -\sin(x)\]</p>
+                    <p>\[\frac{d}{dx}[\tan(x)] = \sec^2(x) \quad \frac{d}{dx}[\cot(x)] = -\csc^2(x)\]</p>
+                    <p>\[\frac{d}{dx}[\sec(x)] = \sec(x)\tan(x) \quad \frac{d}{dx}[\csc(x)] = -\csc(x)\cot(x)\]</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[\cos(5x)]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer14')">Show Answer</button>
+                        <div id="answer14" class="answer-box">
+                            <p>Using chain rule:</p>
+                            <p><strong>Answer:</strong> \(-5\sin(5x)\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = x\cos(x) + \sin(x)\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer15')">Show Answer</button>
+                        <div id="answer15" class="answer-box">
+                            <p>Product rule on first term:</p>
+                            <p>\[y' = \cos(x) - x\sin(x) + \cos(x)\]</p>
+                            <p><strong>Answer:</strong> \(y' = 2\cos(x) - x\sin(x)\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Linear Approximation -->
+            <div id="linear" class="content-section">
+                <h1>Linear Approximation</h1>
+                
+                <div class="concept-box">
+                    <h3>Main Idea</h3>
+                    <p>Near a point, a smooth curve looks almost like its tangent line. We can use this to approximate function values!</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Linear Approximation Formula:</strong></p>
+                    <p>\[L(x) = f(a) + f'(a)(x - a)\]</p>
+                    <p>This approximates \(f(x) \approx L(x)\) when \(x\) is close to \(a\)</p>
+                </div>
+                
+                <h2>Why It Works</h2>
+                <p>The tangent line is the best linear approximation to a curve at a point. For small changes in \(x\), the tangent line and the curve are nearly identical.</p>
+                
+                <div class="example-box">
+                    <h3>Example 1: Approximating Square Roots</h3>
+                    <p><strong>Problem:</strong> Use linear approximation to estimate \(\sqrt{9.1}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Let \(f(x) = \sqrt{x}\), \(a = 9\) (nearby perfect square)</p>
+                    <p>\(f(9) = 3\)</p>
+                    <p>\(f'(x) = \frac{1}{2\sqrt{x}}\), so \(f'(9) = \frac{1}{6}\)</p>
+                    <p>\[L(x) = 3 + \frac{1}{6}(x - 9)\]</p>
+                    <p>\[\sqrt{9.1} \approx 3 + \frac{1}{6}(0.1) = 3.0167\]</p>
+                    <p>(Actual value: 3.0166...)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Approximating Trig Functions</h3>
+                    <p><strong>Problem:</strong> Use linear approximation to estimate \(\sin(0.1)\) using \(a = 0\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\(f(x) = \sin(x)\), \(f(0) = 0\)</p>
+                    <p>\(f'(x) = \cos(x)\), \(f'(0) = 1\)</p>
+                    <p>\[L(x) = 0 + 1(x - 0) = x\]</p>
+                    <p>\[\sin(0.1) \approx 0.1\]</p>
+                    <p>(Actual: 0.0998...)</p>
+                </div>
+                
+                <h2>Differential Notation</h2>
+                <p>Another way to think about linear approximation:</p>
+                <div class="formula-box">
+                    <p>\[\Delta y \approx dy = f'(x) \, dx\]</p>
+                    <p>where \(dx = \Delta x\) is the change in \(x\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Use linear approximation to estimate \(\sqrt[3]{8.1}\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer16')">Show Answer</button>
+                        <div id="answer16" class="answer-box">
+                            <p>\(f(x) = x^{1/3}\), \(a = 8\)</p>
+                            <p>\(f(8) = 2\), \(f'(x) = \frac{1}{3}x^{-2/3}\), \(f'(8) = \frac{1}{12}\)</p>
+                            <p>\[L(x) = 2 + \frac{1}{12}(x-8)\]</p>
+                            <p><strong>Answer:</strong> \(\sqrt[3]{8.1} \approx 2 + \frac{0.1}{12} = 2.0083\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Estimate \((1.02)^5\) using linear approximation.</p>
+                        <button class="btn" onclick="toggleAnswer('answer17')">Show Answer</button>
+                        <div id="answer17" class="answer-box">
+                            <p>\(f(x) = x^5\), \(a = 1\)</p>
+                            <p>\(f(1) = 1\), \(f'(x) = 5x^4\), \(f'(1) = 5\)</p>
+                            <p>\[L(x) = 1 + 5(x-1)\]</p>
+                            <p><strong>Answer:</strong> \((1.02)^5 \approx 1 + 5(0.02) = 1.10\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quotient Rule -->
+            <div id="quotient" class="content-section">
+                <h1>The Quotient Rule</h1>
+                
+                <div class="concept-box">
+                    <h3>When to Use</h3>
+                    <p>Use the quotient rule when differentiating a fraction where both numerator and denominator are functions of \(x\).</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Quotient Rule:</strong></p>
+                    <p>\[\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x) \cdot g(x) - f(x) \cdot g'(x)}{[g(x)]^2}\]</p>
+                    <p>Memory aid: <strong>"Low d-High minus High d-Low, over Low-Low"</strong></p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Quotient Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \frac{x^2}{x+1}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Let \(f(x) = x^2\) (high) and \(g(x) = x+1\) (low)</p>
+                    <p>\(f'(x) = 2x\) and \(g'(x) = 1\)</p>
+                    <p>\[y' = \frac{2x(x+1) - x^2(1)}{(x+1)^2}\]</p>
+                    <p>\[= \frac{2x^2 + 2x - x^2}{(x+1)^2} = \frac{x^2 + 2x}{(x+1)^2}\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Quotient with Trig</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{d}{dx}\left[\frac{\sin(x)}{x}\right]\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[y' = \frac{\cos(x) \cdot x - \sin(x) \cdot 1}{x^2}\]</p>
+                    <p><strong>Answer:</strong> \(y' = \frac{x\cos(x) - \sin(x)}{x^2}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: When NOT to Use Quotient Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \frac{3x^2 + 5}{7}\).</p>
+                    <p><strong>Better approach:</strong> The denominator is a constant!</p>
+                    <p>\[y = \frac{1}{7}(3x^2 + 5)\]</p>
+                    <p>\[y' = \frac{1}{7}(6x) = \frac{6x}{7}\]</p>
+                </div>
+                
+                <h2>Alternative: Product Rule with Negative Exponent</h2>
+                <p>You can rewrite quotients and use the product rule instead:</p>
+                <p>\[\frac{f(x)}{g(x)} = f(x) \cdot [g(x)]^{-1}\]</p>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}\left[\frac{x^3-1}{x^2+1}\right]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer18')">Show Answer</button>
+                        <div id="answer18" class="answer-box">
+                            <p>\[y' = \frac{3x^2(x^2+1) - (x^3-1)(2x)}{(x^2+1)^2}\]</p>
+                            <p>\[= \frac{3x^4 + 3x^2 - 2x^4 + 2x}{(x^2+1)^2}\]</p>
+                            <p><strong>Answer:</strong> \(y' = \frac{x^4 + 3x^2 + 2x}{(x^2+1)^2}\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = \frac{\cos(x)}{1+\sin(x)}\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer19')">Show Answer</button>
+                        <div id="answer19" class="answer-box">
+                            <p>\[y' = \frac{-\sin(x)(1+\sin(x)) - \cos(x)(\cos(x))}{(1+\sin(x))^2}\]</p>
+                            <p>\[= \frac{-\sin(x) - \sin^2(x) - \cos^2(x)}{(1+\sin(x))^2}\]</p>
+                            <p>Using \(\sin^2(x) + \cos^2(x) = 1\):</p>
+                            <p><strong>Answer:</strong> \(y' = \frac{-\sin(x) - 1}{(1+\sin(x))^2}\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Implicit Differentiation -->
+            <div id="implicit" class="content-section">
+                <h1>Implicit Differentiation</h1>
+                
+                <div class="concept-box">
+                    <h3>What Is It?</h3>
+                    <p>Sometimes equations define \(y\) implicitly rather than explicitly (like \(x^2 + y^2 = 25\) instead of \(y = \sqrt{25-x^2}\)). We can still find \(\frac{dy}{dx}\) without solving for \(y\)!</p>
+                </div>
+                
+                <h2>The Process</h2>
+                <ol>
+                    <li>Differentiate both sides with respect to \(x\)</li>
+                    <li>Remember: when differentiating \(y\) terms, multiply by \(\frac{dy}{dx}\) (chain rule!)</li>
+                    <li>Solve for \(\frac{dy}{dx}\)</li>
+                </ol>
+                
+                <div class="example-box">
+                    <h3>Example 1: Circle</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(x^2 + y^2 = 25\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Differentiate both sides:</p>
+                    <p>\[\frac{d}{dx}[x^2 + y^2] = \frac{d}{dx}[25]\]</p>
+                    <p>\[2x + 2y\frac{dy}{dx} = 0\]</p>
+                    <p>Solve for \(\frac{dy}{dx}\):</p>
+                    <p>\[2y\frac{dy}{dx} = -2x\]</p>
+                    <p><strong>Answer:</strong> \(\frac{dy}{dx} = -\frac{x}{y}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: More Complex Equation</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(x^3 + y^3 = 6xy\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Differentiate both sides:</p>
+                    <p>\[3x^2 + 3y^2\frac{dy}{dx} = 6y + 6x\frac{dy}{dx}\]</p>
+                    <p>Collect \(\frac{dy}{dx}\) terms:</p>
+                    <p>\[3y^2\frac{dy}{dx} - 6x\frac{dy}{dx} = 6y - 3x^2\]</p>
+                    <p>\[\frac{dy}{dx}(3y^2 - 6x) = 6y - 3x^2\]</p>
+                    <p><strong>Answer:</strong> \(\frac{dy}{dx} = \frac{6y - 3x^2}{3y^2 - 6x} = \frac{2y - x^2}{y^2 - 2x}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: With Trig Functions</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(\sin(xy) = x\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Differentiate (using chain and product rules):</p>
+                    <p>\[\cos(xy) \cdot \left(y + x\frac{dy}{dx}\right) = 1\]</p>
+                    <p>\[y\cos(xy) + x\cos(xy)\frac{dy}{dx} = 1\]</p>
+                    <p><strong>Answer:</strong> \(\frac{dy}{dx} = \frac{1 - y\cos(xy)}{x\cos(xy)}\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{dy}{dx}\) for \(x^2 - 2xy + y^2 = 4\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer20')">Show Answer</button>
+                        <div id="answer20" class="answer-box">
+                            <p>\[2x - 2y - 2x\frac{dy}{dx} + 2y\frac{dy}{dx} = 0\]</p>
+                            <p>\[\frac{dy}{dx}(2y - 2x) = 2y - 2x\]</p>
+                            <p><strong>Answer:</strong> \(\frac{dy}{dx} = \frac{2y - 2x}{2y - 2x} = 1\) (when \(y \neq x\))</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find \(\frac{dy}{dx}\) for \(e^y = x + y\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer21')">Show Answer</button>
+                        <div id="answer21" class="answer-box">
+                            <p>\[e^y\frac{dy}{dx} = 1 + \frac{dy}{dx}\]</p>
+                            <p>\[\frac{dy}{dx}(e^y - 1) = 1\]</p>
+                            <p><strong>Answer:</strong> \(\frac{dy}{dx} = \frac{1}{e^y - 1}\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inverse Functions -->
+            <div id="inverse" class="content-section">
+                <h1>Inverse Functions and Their Derivatives</h1>
+                
+                <div class="concept-box">
+                    <h3>What Are Inverse Functions?</h3>
+                    <p>If \(f(a) = b\), then the inverse function \(f^{-1}(b) = a\). The inverse "undoes" what the original function does.</p>
+                    <p><strong>Example:</strong> If \(f(x) = 2x\), then \(f^{-1}(x) = \frac{x}{2}\)</p>
+                </div>
+                
+                <h2>Properties of Inverse Functions</h2>
+                <ul>
+                    <li>\(f(f^{-1}(x)) = x\) and \(f^{-1}(f(x)) = x\)</li>
+                    <li>The graph of \(f^{-1}\) is the reflection of \(f\) across the line \(y = x\)</li>
+                    <li>A function must be one-to-one to have an inverse</li>
+                </ul>
+                
+                <div class="formula-box">
+                    <p><strong>Derivative of Inverse Function:</strong></p>
+                    <p>\[(f^{-1})'(x) = \frac{1}{f'(f^{-1}(x))}\]</p>
+                    <p>Or equivalently: if \(y = f^{-1}(x)\), then</p>
+                    <p>\[\frac{dy}{dx} = \frac{1}{\frac{dx}{dy}}\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 1: Finding Derivative of Inverse</h3>
+                    <p><strong>Problem:</strong> If \(f(x) = x^3 + 2x - 1\) and \(f(2) = 11\), find \((f^{-1})'(11)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>First, find \(f'(x) = 3x^2 + 2\)</p>
+                    <p>So \(f'(2) = 3(4) + 2 = 14\)</p>
+                    <p>Using the formula:</p>
+                    <p>\[(f^{-1})'(11) = \frac{1}{f'(f^{-1}(11))} = \frac{1}{f'(2)} = \frac{1}{14}\]</p>
+                </div>
+                
+                <h2>Common Inverse Trig Functions</h2>
+                <div class="formula-box">
+                    <p>\[\frac{d}{dx}[\sin^{-1}(x)] = \frac{1}{\sqrt{1-x^2}}\]</p>
+                    <p>\[\frac{d}{dx}[\cos^{-1}(x)] = \frac{-1}{\sqrt{1-x^2}}\]</p>
+                    <p>\[\frac{d}{dx}[\tan^{-1}(x)] = \frac{1}{1+x^2}\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Inverse Trig Derivatives</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \sin^{-1}(2x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Using chain rule:</p>
+                    <p>\[y' = \frac{1}{\sqrt{1-(2x)^2}} \cdot 2 = \frac{2}{\sqrt{1-4x^2}}\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: Combination</h3>
+                    <p><strong>Problem:</strong> Find \(\frac{d}{dx}[x\tan^{-1}(x)]\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Using product rule:</p>
+                    <p>\[y' = 1 \cdot \tan^{-1}(x) + x \cdot \frac{1}{1+x^2}\]</p>
+                    <p><strong>Answer:</strong> \(y' = \tan^{-1}(x) + \frac{x}{1+x^2}\)</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> If \(f(x) = x^5 + x\) and \(f(2) = 34\), find \((f^{-1})'(34)\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer22')">Show Answer</button>
+                        <div id="answer22" class="answer-box">
+                            <p>\(f'(x) = 5x^4 + 1\), so \(f'(2) = 5(16) + 1 = 81\)</p>
+                            <p><strong>Answer:</strong> \((f^{-1})'(34) = \frac{1}{81}\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find \(\frac{d}{dx}[\tan^{-1}(3x^2)]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer23')">Show Answer</button>
+                        <div id="answer23" class="answer-box">
+                            <p>Using chain rule:</p>
+                            <p><strong>Answer:</strong> \(\frac{6x}{1+9x^4}\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Exponential Functions -->
+            <div id="exponential" class="content-section">
+                <h1>Exponential Functions</h1>
+                
+                <div class="concept-box">
+                    <h3>The Natural Exponential</h3>
+                    <p>The function \(e^x\) is special because it is its own derivative!</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Key Exponential Derivatives:</strong></p>
+                    <p>\[\frac{d}{dx}[e^x] = e^x\]</p>
+                    <p>\[\frac{d}{dx}[e^{f(x)}] = e^{f(x)} \cdot f'(x)\]</p>
+                    <p>\[\frac{d}{dx}[a^x] = a^x \ln(a)\]</p>
+                </div>
+                
+                <h2>What is \(e\)?</h2>
+                <p>The number \(e \approx 2.71828...\) is defined as:</p>
+                <p>\[e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n\]</p>
+                <p>It appears naturally in growth and decay problems, compound interest, and throughout calculus.</p>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Exponential</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = 3e^x - 2e^{-x}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 3e^x - 2(-1)e^{-x}\]</p>
+                    <p><strong>Answer:</strong> \(f'(x) = 3e^x + 2e^{-x}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Exponential with Chain Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = e^{x^2+1}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[y' = e^{x^2+1} \cdot 2x\]</p>
+                    <p><strong>Answer:</strong> \(y' = 2xe^{x^2+1}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: Other Bases</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = 2^x\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[f'(x) = 2^x \ln(2)\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 4: Product with Exponential</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = x^2e^x\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Using product rule:</p>
+                    <p>\[y' = 2xe^x + x^2e^x = e^x(2x + x^2)\]</p>
+                    <p><strong>Answer:</strong> \(y' = x(x+2)e^x\)</p>
+                </div>
+                
+                <h2>Applications: Growth and Decay</h2>
+                <p>Exponential functions model many real-world phenomena:</p>
+                <ul>
+                    <li><strong>Population growth:</strong> \(P(t) = P_0e^{kt}\)</li>
+                    <li><strong>Radioactive decay:</strong> \(A(t) = A_0e^{-kt}\)</li>
+                    <li><strong>Compound interest:</strong> \(A(t) = Pe^{rt}\)</li>
+                </ul>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[e^{3x^2-x}]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer24')">Show Answer</button>
+                        <div id="answer24" class="answer-box">
+                            <p>\[y' = e^{3x^2-x} \cdot (6x - 1)\]</p>
+                            <p><strong>Answer:</strong> \(y' = (6x-1)e^{3x^2-x}\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = \frac{e^x}{x}\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer25')">Show Answer</button>
+                        <div id="answer25" class="answer-box">
+                            <p>Using quotient rule:</p>
+                            <p>\[y' = \frac{e^x \cdot x - e^x \cdot 1}{x^2}\]</p>
+                            <p><strong>Answer:</strong> \(y' = \frac{e^x(x-1)}{x^2}\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 3:</strong> A population grows according to \(P(t) = 1000e^{0.05t}\). Find the rate of growth at \(t = 10\) years.</p>
+                        <button class="btn" onclick="toggleAnswer('answer26')">Show Answer</button>
+                        <div id="answer26" class="answer-box">
+                            <p>\(P'(t) = 1000(0.05)e^{0.05t} = 50e^{0.05t}\)</p>
+                            <p>At \(t = 10\): \(P'(10) = 50e^{0.5} \approx 82.4\)</p>
+                            <p><strong>Answer:</strong> Growing at about 82 individuals per year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logarithms -->
+            <div id="logarithm" class="content-section">
+                <h1>Logarithms and Their Derivatives</h1>
+                
+                <div class="concept-box">
+                    <h3>Logarithms: The Inverse of Exponentials</h3>
+                    <p>If \(y = e^x\), then \(x = \ln(y)\). The natural logarithm \(\ln(x)\) is the inverse of \(e^x\).</p>
+                </div>
+                
+                <div class="formula-box">
+                    <p><strong>Key Logarithm Derivatives:</strong></p>
+                    <p>\[\frac{d}{dx}[\ln(x)] = \frac{1}{x}\]</p>
+                    <p>\[\frac{d}{dx}[\ln(f(x))] = \frac{f'(x)}{f(x)}\]</p>
+                    <p>\[\frac{d}{dx}[\log_a(x)] = \frac{1}{x\ln(a)}\]</p>
+                </div>
+                
+                <h2>Properties of Logarithms</h2>
+                <ul>
+                    <li>\(\ln(ab) = \ln(a) + \ln(b)\)</li>
+                    <li>\(\ln(a/b) = \ln(a) - \ln(b)\)</li>
+                    <li>\(\ln(a^n) = n\ln(a)\)</li>
+                    <li>\(\ln(e) = 1\) and \(\ln(1) = 0\)</li>
+                </ul>
+                
+                <div class="example-box">
+                    <h3>Example 1: Basic Logarithm</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(f(x) = 3\ln(x) - 2\ln(5)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[\ln(5)\) is a constant, so its derivative is 0</p>
+                    <p><strong>Answer:</strong> \(f'(x) = \frac{3}{x}\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 2: Logarithm with Chain Rule</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \ln(x^2 + 1)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>\[y' = \frac{1}{x^2+1} \cdot 2x = \frac{2x}{x^2+1}\]</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 3: Product Involving Logarithm</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = x\ln(x)\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Using product rule:</p>
+                    <p>\[y' = 1 \cdot \ln(x) + x \cdot \frac{1}{x}\]</p>
+                    <p><strong>Answer:</strong> \(y' = \ln(x) + 1\)</p>
+                </div>
+                
+                <h2>Logarithmic Differentiation</h2>
+                <p>For complicated products, quotients, or powers, take \(\ln\) of both sides first!</p>
+                
+                <div class="example-box">
+                    <h3>Example 4: Logarithmic Differentiation</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = x^x\) (for \(x > 0\)).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Take \(\ln\) of both sides:</p>
+                    <p>\[\ln(y) = \ln(x^x) = x\ln(x)\]</p>
+                    <p>Differentiate implicitly:</p>
+                    <p>\[\frac{1}{y}\frac{dy}{dx} = \ln(x) + 1\]</p>
+                    <p>\[\frac{dy}{dx} = y(\ln(x) + 1)\]</p>
+                    <p><strong>Answer:</strong> \(\frac{dy}{dx} = x^x(\ln(x) + 1)\)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h3>Example 5: Complex Product</h3>
+                    <p><strong>Problem:</strong> Find the derivative of \(y = \frac{(x+1)^2(x-3)^3}{(2x+5)^4}\).</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Take \(\ln\) of both sides:</p>
+                    <p>\[\ln(y) = 2\ln(x+1) + 3\ln(x-3) - 4\ln(2x+5)\]</p>
+                    <p>Differentiate:</p>
+                    <p>\[\frac{1}{y}\frac{dy}{dx} = \frac{2}{x+1} + \frac{3}{x-3} - \frac{8}{2x+5}\]</p>
+                    <p>\[\frac{dy}{dx} = y\left[\frac{2}{x+1} + \frac{3}{x-3} - \frac{8}{2x+5}\right]\]</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> Find \(\frac{d}{dx}[\ln(x^3 + 2x)]\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer27')">Show Answer</button>
+                        <div id="answer27" class="answer-box">
+                            <p>\[y' = \frac{3x^2 + 2}{x^3 + 2x}\]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> Find the derivative of \(y = \ln(\sin(x))\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer28')">Show Answer</button>
+                        <div id="answer28" class="answer-box">
+                            <p>\[y' = \frac{\cos(x)}{\sin(x)} = \cot(x)\]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 3:</strong> Use logarithmic differentiation to find the derivative of \(y = (x+1)^x\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer29')">Show Answer</button>
+                        <div id="answer29" class="answer-box">
+                            <p>\[\ln(y) = x\ln(x+1)\]</p>
+                            <p>\[\frac{1}{y}y' = \ln(x+1) + \frac{x}{x+1}\]</p>
+                            <p><strong>Answer:</strong> \(y' = (x+1)^x\left[\ln(x+1) + \frac{x}{x+1}\right]\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Derivative as a Function -->
+            <div id="function" class="content-section">
+                <h1>The Derivative as a Function</h1>
+                
+                <div class="concept-box">
+                    <h3>From Point to Function</h3>
+                    <p>We've been finding derivatives at specific points. Now we consider \(f'(x)\) as a function itself, defined for all \(x\) where the derivative exists.</p>
+                </div>
+                
+                <h2>Understanding \(f'(x)\) Graphically</h2>
+                <p>The graph of \(f'(x)\) shows how the slope of \(f(x)\) changes:</p>
+                <ul>
+                    <li>When \(f'(x) > 0\): \(f\) is increasing</li>
+                    <li>When \(f'(x) < 0\): \(f\) is decreasing</li>
+                    <li>When \(f'(x) = 0\): \(f\) has a horizontal tangent (critical point)</li>
+                </ul>
+                
+                <div class="example-box">
+                    <h3>Example 1: From Function to Derivative</h3>
+                    <p><strong>Problem:</strong> Sketch \(f'(x)\) given the graph of \(f(x) = x^2\).</p>
+                    <p><strong>Analysis:</strong></p>
+                    <ul>
+                        <li>For \(x < 0\): slope is negative and getting less steep → \(f'(x) < 0\) and increasing</li>
+                        <li>At \(x = 0\): horizontal tangent → \(f'(0) = 0\)</li>
+                        <li>For \(x > 0\): slope is positive and getting steeper → \(f'(x) > 0\) and increasing</li>
+                    </ul>
+                    <p><strong>Result:</strong> \(f'(x) = 2x\) is a straight line through the origin</p>
+                </div>
+                
+                <h2>Where Derivatives Don't Exist</h2>
+                <p>A function may not be differentiable at a point if:</p>
+                <ul>
+                    <li>There's a sharp corner (like \(|x|\) at \(x=0\))</li>
+                    <li>There's a vertical tangent</li>
+                    <li>There's a discontinuity</li>
+                </ul>
+                
+                <div class="example-box">
+                    <h3>Example 2: Non-Differentiable Point</h3>
+                    <p><strong>Problem:</strong> Is \(f(x) = |x|\) differentiable at \(x = 0\)?</p>
+                    <p><strong>Analysis:</strong></p>
+                    <p>From the left: slope = -1</p>
+                    <p>From the right: slope = +1</p>
+                    <p><strong>Conclusion:</strong> No, because the left and right limits of the slope don't match. There's a "corner" at \(x=0\).</p>
+                </div>
+                
+                <div class="practice-section">
+                    <h3>Practice Problems</h3>
+                    <div class="practice-problem">
+                        <p><strong>Problem 1:</strong> If \(f(x) = x^3 - 3x\), find where \(f'(x) = 0\).</p>
+                        <button class="btn" onclick="toggleAnswer('answer30')">Show Answer</button>
+                        <div id="answer30" class="answer-box">
+                            <p>\(f'(x) = 3x^2 - 3\)</p>
+                            <p>Set equal to zero: \(3x^2 - 3 = 0\)</p>
+                            <p>\(x^2 = 1\)</p>
+                            <p><strong>Answer:</strong> \(x = 1\) and \(x = -1\)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-problem">
+                        <p><strong>Problem 2:</strong> For what values of \(x\) is \(f(x) = \frac{1}{x}\) not differentiable?</p>
+                        <button class="btn" onclick="toggleAnswer('answer31')">Show Answer</button>
+                        <div id="answer31" class="answer-box">
+                            <p>The function is not defined at \(x = 0\), so it cannot be differentiable there.</p>
+                            <p><strong>Answer:</strong> \(x = 0\)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        function toggleNav(element) {
+            const topics = element.nextElementSibling;
+            topics.classList.toggle('active');
+            
+            // Toggle arrow
+            const arrow = element.textContent.includes('▼') ? '▲' : '▼';
+            element.textContent = element.textContent.replace(/[▼▲]/, arrow);
+        }
+        
+        function showContent(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active state in nav
+            document.querySelectorAll('.nav-topic').forEach(topic => {
+                topic.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Auto-open first unit
+        document.querySelector('.nav-unit-title').click();
+    </script>
+</body>
+</html>
